@@ -31,7 +31,7 @@
   document.getElementById('agy-quota-pill-styles')?.remove();
 
   window.__AGY_QUOTA_PILL_INSTALLED__ = true;
-  window.__AGY_QUOTA_PILL_VERSION__ = '1.4.0';
+  window.__AGY_QUOTA_PILL_VERSION__ = '1.4.1';
 
   const RING_CENTER = 15;
   const RING_RADIUS = 12.3;
@@ -342,14 +342,20 @@
         color: #f87171;
       }
       button[data-agy-quota-shifted="true"] {
+        container-type: normal !important;
+        contain: none !important;
         width: auto !important;
+        min-width: max-content !important;
+        max-width: none !important;
         flex: 0 0 auto !important;
         flex-grow: 0 !important;
+        flex-shrink: 0 !important;
         align-self: flex-end !important;
         margin-left: auto !important;
         justify-content: flex-end !important;
         padding-left: 10px !important;
         padding-right: 8px !important;
+        overflow: visible !important;
       }
     `;
     document.head.appendChild(style);
@@ -399,10 +405,12 @@
 
   function computeDockPosition() {
     const vh = window.innerHeight || 700;
-    const settingsBtn = [...nativeQSA('button')].find((b) => {
-      const t = (b.innerText || '').trim();
-      return t === '设置' || t === 'Settings';
-    });
+    const settingsBtn =
+      document.querySelector('button[data-testid="settings-button"]') ||
+      [...nativeQSA('button')].find((b) => {
+        const t = (b.innerText || '').trim();
+        return t === '设置' || t === 'Settings';
+      });
 
     if (settingsBtn && settingsBtn.parentElement) {
       const parentEl = settingsBtn.parentElement;
